@@ -4902,7 +4902,7 @@ function cliqueQuiz(e){
 /* ---------------- Ligações v2 ---------------- */
 function aoAbrirPagina(nome){ if (nome !== 'inicio') document.body.classList.remove('ion-heroi-visivel'); if (nome !== 'aprender') pararLab(); else if (LAB_ATUAL === 'camara' && !CAM.raf && !document.getElementById('ap-p-laboratorio').hidden) CAM.raf = requestAnimationFrame(camPasso); if (nome === 'vestibulares') renderVest(); }
 
-/* ---- v9.3 Tela de entrada: o Íon apresenta (sem login; primeira visita de cada aparelho) ---- */
+/* ---- v9.3 Tela de entrada: o Íon apresenta (sem login; v10.1: em toda visita) ---- */
 const ENTRADA_CHAVE = 'rejeitos-ufabc-entrada-vista';
 const ENTRADA = {i: 0, t: null, auto: true, foco: null};
 function entradaFalas(){
@@ -4917,7 +4917,7 @@ function entradaFalas(){
     'Pronto! Aqui não tem login nem senha. É só entrar e explorar.',
   ];
 }
-function entradaVista(){ try { return localStorage.getItem(ENTRADA_CHAVE) === '1'; } catch (e) { return false; } }
+function entradaVista(){ return false; } /* v10.1: a tela de entrada aparece em toda visita */
 function entradaMostra(i, foco = false){
   const F = entradaFalas(); ENTRADA.i = Math.max(0, Math.min(F.length - 1, i));
   const fala = document.getElementById('entrada-fala');
